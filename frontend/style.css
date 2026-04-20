@@ -1,0 +1,117 @@
+/* Premium UI with glassmorphism and dark mode */
+:root {
+  --bg-gradient: linear-gradient(135deg, #1e1e2f, #2b2b3d);
+  --card-bg: rgba(255, 255, 255, 0.08);
+  --text-primary: #e0e0e0;
+  --accent: #00b3ff;
+  --font-family: 'Inter', sans-serif;
+}
+
+@media (prefers-color-scheme: light) {
+  :root {
+    --bg-gradient: linear-gradient(135deg, #f0f4ff, #e0e8ff);
+    --card-bg: rgba(255, 255, 255, 0.6);
+    --text-primary: #222222;
+    --accent: #0066ff;
+  }
+}
+
+html, body {
+  margin: 0;
+  padding: 0;
+  height: 100%;
+  font-family: var(--font-family);
+  color: var(--text-primary);
+  background: var(--bg-gradient);
+  overflow: hidden;
+}
+
+.container {
+  max-width: 800px;
+  margin: 2rem auto;
+  padding: 1.5rem;
+  background: var(--card-bg);
+  backdrop-filter: blur(12px);
+  border-radius: 16px;
+  box-shadow: 0 8px 32px rgba(0,0,0,0.2);
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+}
+
+.title {
+  font-size: 2rem;
+  margin-bottom: 1rem;
+  font-weight: 600;
+  text-align: center;
+}
+
+#video {
+  width: 100%;
+  max-width: 480px;
+  border-radius: 12px;
+  margin: 1rem 0;
+  border: 2px solid var(--accent);
+}
+
+.btn {
+  background: var(--accent);
+  color: #fff;
+  border: none;
+  padding: 0.75rem 1.5rem;
+  border-radius: 8px;
+  font-size: 1rem;
+  cursor: pointer;
+  transition: transform 0.2s, box-shadow 0.2s;
+  margin-bottom: 1rem;
+}
+
+.btn:hover {
+  transform: translateY(-2px);
+  box-shadow: 0 4px 12px rgba(0, 179, 255, 0.4);
+}
+
+.result, .map {
+  width: 100%;
+  margin-top: 1rem;
+}
+
+.result {
+  min-height: 2rem;
+  font-size: 1rem;
+  text-align: center;
+}
+
+.map {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(40px, 1fr));
+  gap: 8px;
+  margin-top: 1rem;
+}
+
+.map .led {
+  width: 30px;
+  height: 30px;
+  border-radius: 50%;
+  background: #444;
+  transition: background 0.3s ease;
+}
+
+.map .led.active {
+  background: var(--accent);
+  box-shadow: 0 0 8px var(--accent);
+}
+
+.log {
+  list-style: none;
+  padding: 0;
+  max-height: 150px;
+  overflow-y: auto;
+  width: 100%;
+}
+
+.log li {
+  font-size: 0.9rem;
+  margin: 0.25rem 0;
+  word-break: break-all;
+}
